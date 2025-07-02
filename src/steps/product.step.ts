@@ -1,34 +1,41 @@
-import { Given,When,Then } from '@cucumber/cucumber'
+import { When,Then } from '@cucumber/cucumber'
 import { CustomWorld } from '../support/world'
 import { expect } from '@playwright/test'
-import { format } from 'date-fns';
-
-When('I enter input search product', async function (this: CustomWorld) {
-    await this.page.getByTestId("searchProductsTextbox").fill('โค้ก');
-    await this.page.locator('app-search-bar div').click();
-    await expect(this.page.getByTestId('searchProductsTextbox')).toHaveValue('โค้ก');
-})
 
 When('I click favorite on product', async function (this: CustomWorld) {
-    await expect(this.page.getByTestId('product-card-3025031')).toBeVisible()
-    await this.page.getByTestId('favorite-button-3025031').click()    
+    await expect(this.page.getByTestId('productsMenu')).toBeVisible()
+    await this.page.getByTestId('productsMenu').click()    
 })
 
-When('I click favorite on product 2', async function (this: CustomWorld) {
-    await expect(this.page.getByTestId('product-card-1005011')).toBeVisible()
-    await this.page.getByTestId('favorite-button-1005011').click()    
+When('I enter input search product {string}', async function (this: CustomWorld, productName: string) {
+    await this.page.getByTestId("searchProductsTextbox").fill(productName);
+    await this.page.locator('app-search-bar div').click();
+    await expect(this.page.getByTestId('searchProductsTextbox')).toHaveValue(productName);
+})
+
+async function clickFavoriteButton(this: CustomWorld, productCode: string, expectedSrc: string) {
+    await expect(this.page.getByTestId(`product-card-${productCode}`)).toBeVisible();
+    const img = this.page.getByTestId(`favorite-button-${productCode}`).locator('img');
+    await expect(img).toBeVisible();
+    const src = await img.getAttribute('src');
+    expect(src).toBe(expectedSrc);
+    await this.page.getByTestId(`favorite-button-${productCode}`).click();
+}
+
+When('I click favorite on product {string}', async function (this: CustomWorld, productCode: string) {
+    await clickFavoriteButton.call(this, productCode, 'assets/icons/UnFavorite.svg');
+})
+
+When('I click unfavorite on product {string}', async function (this: CustomWorld, productCode: string) {
+    await clickFavoriteButton.call(this, productCode, 'assets/icons/IsFavorite.svg');
 })
 
 When('I click favorite menu', async function (this: CustomWorld) {
     await this.page.getByTestId('favoriteMenu').click()       
 })
 
-Then('See product', async function (this: CustomWorld) {
-    await expect(this.page.getByTestId('product-card-1005011')).toBeVisible()
-})
-
-Then('See product 2', async function (this: CustomWorld) {
-    await expect(this.page.getByTestId('product-card-3025031')).toBeVisible()
+Then('should product {string}', async function (this: CustomWorld, productCode: string) {
+    await expect(this.page.getByTestId(`product-card-${productCode}`)).toBeVisible()
 })
 
 
