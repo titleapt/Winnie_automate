@@ -2,7 +2,7 @@ import { When,Then } from '@cucumber/cucumber'
 import { CustomWorld } from '../support/world'
 import { expect } from '@playwright/test'
 
-When('I click favorite on product', async function (this: CustomWorld) {
+When('I click product menu', async function (this: CustomWorld) {
     await expect(this.page.getByTestId('productsMenu')).toBeVisible()
     await this.page.getByTestId('productsMenu').click()    
 })
