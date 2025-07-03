@@ -42,8 +42,12 @@ export class AuthHelper {
         })
     }
 
-    // TODO: select shipping address
-    // async selectShippingAddress() {}
+    async selectShippingAddress() {
+        await this.page.waitForSelector('[data-testid="shippingAddressContainer"]', {
+            state: 'visible'
+        })
+        await this.page.locator('[data-testid^="shippingAddressContainer-"]').first().click()
+    }
     
     async completeLoginAsRetailer() {
         const { username, password } = config.credentials.retailer
@@ -58,7 +62,7 @@ export class AuthHelper {
         await this.gotoLoginPage()
         await this.enterCredentials(username, password)
         await this.clickSignIn()
-        // TODO: select shipping address
+        await this.selectShippingAddress()
         await this.selectTomorrowDeliveryDate()
     }
 }

@@ -12,11 +12,19 @@ npx playwright install
 ## Running Tests
 
 ```bash
-# Run tests in headless mode
+# Run all test
 npm test
 
-# Run tests with headed browser for debugging
-npm run test:headed
+# Run all test with headed browser for debugging
+npm run test:debug
+
+# Run single test feature
+npm run test:feature --feature=_Input_feature_name_here
+
+# Run single test feature with debug mode
+npm run test:feature:debug --feature=_Input_feature_name_here
+
+
 ```
 
 ## Project Structure
