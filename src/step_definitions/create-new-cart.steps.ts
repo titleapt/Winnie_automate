@@ -53,10 +53,21 @@ Then('I input product maximun limit', async function (this: CustomWorld) {
     await this.page.getByTestId('favoriteMenu').click();
     await this.page.getByTestId('product-card-1002041').getByTestId('add-to-cart-button').click();
     await this.page.getByTestId('confirm-button-จำนวนสินค้า').click();
+});
+
+Then('I should see list product and confirm order button', async function (this: CustomWorld) {
     await this.page.getByTestId('cartBadgeText').click();
     await this.page.waitForTimeout(2000);
     console.log('✅ รอให้แน่ใจว่ามีการแสดงสินค้าในตะกร้า');
     await expect(this.page.getByTestId('cartItem-0')).toBeVisible({ timeout: 2000 });
     console.log('✅ รอให้แน่ใจว่ามีการแสดงปุ่ม submit');
     await expect(this.page.getByTestId('cartConfirmOrderButton')).toBeVisible({ timeout: 2000 });
+});
+
+Then('I delete product in cart', async function (this: CustomWorld) {
+    await this.page.getByTestId('cartRemoveAllProductFromCartButton').click();
+    await this.page.waitForTimeout(2000); 
+    await this.page.getByRole('button', { name: 'ยืนยัน', exact: true }).click();
+    await this.page.getByRole('img', { name: 'Winnie Logo' }).click();
+    console.log('✅ completed delete product in cart');
 });

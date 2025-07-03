@@ -7,3 +7,5 @@ Feature: Create New Cart
         Given I clear cart in cart page
         When I click the product
         Then I input product maximun limit
+        Then I should see list product and confirm order button
+        Then I delete product in cart
