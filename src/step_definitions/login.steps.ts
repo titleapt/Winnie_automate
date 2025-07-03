@@ -33,3 +33,12 @@ When('I select the tomorrow delivery date', async function (this: CustomWorld) {
 Then('I should see the landing page', async function (this: CustomWorld) {
     await expect(this.page.getByTestId('productsMenu')).toHaveText('สินค้า')
 })
+
+When('I enter input information for login as a wholesaler', async    function (this: CustomWorld) {
+    const { username, password } = config.credentials.wholesaler
+    await this.auth.enterCredentials(username, password)
+})
+
+When('I select first ship to address', async function (this:CustomWorld) {
+    await this.auth.selectShippingAddress()
+})
