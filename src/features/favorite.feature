@@ -1,9 +1,6 @@
 Feature: Favorite
    Background:
-        Given I open the login winnie page
-        When I enter input information for login
-        Then I should select the delivery date page 
-        And I should see the landding page
+        Given I am logged in as a retailer
 
     Scenario: Customer can click icon heart and See product in favorite menu
         When I click product menu

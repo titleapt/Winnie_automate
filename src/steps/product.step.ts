@@ -1,10 +1,10 @@
-import { When,Then } from '@cucumber/cucumber'
+import { When,Then, setDefaultTimeout } from '@cucumber/cucumber'
 import { CustomWorld } from '../support/world'
 import { expect } from '@playwright/test'
 
 When('I click product menu', async function (this: CustomWorld) {
     await expect(this.page.getByTestId('productsMenu')).toBeVisible()
-    await this.page.getByTestId('productsMenu').click()    
+    await this.page.getByTestId('productsMenu').click()
 })
 
 When('I enter input search product {string}', async function (this: CustomWorld, productName: string) {

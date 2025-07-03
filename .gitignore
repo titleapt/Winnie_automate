@@ -9,3 +9,5 @@ tmp/
 temp/
 .DS_Store
 coverage.json
+
+.idea/

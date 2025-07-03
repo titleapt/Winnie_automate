@@ -1,11 +1,11 @@
 import { defineConfig, devices } from '@playwright/test'
+import { config } from './src/config'
 
 export default defineConfig({
     testDir: "./tests",
 
     /* Run tests in files in parallel */
     fullyParallel: true,
-    globalSetup: './global-setup.ts',
     /* Fail the build on CI if you accidentally left test.only in the source code. */
     // forbidOnly: !!process.env.CI,
     /* Retry on CI only */
@@ -15,7 +15,7 @@ export default defineConfig({
     /* Reporter to use. See https://playwright.dev/docs/test-reporters */
     reporter: [["list"], ["html"]],
     use: {
-        baseURL: 'https://dev.gowinnie.store/',
+        baseURL: config.baseUrl,
         trace: "retain-on-failure",
         ignoreHTTPSErrors: true,
         headless: false, 
