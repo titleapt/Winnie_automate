@@ -3,7 +3,7 @@ const { setDefaultTimeout } = require("@cucumber/cucumber");
 module.exports = {
     default: {
         require: [
-            'src/steps/**/*.ts',
+            'src/step_definitions/**/*.ts',
             'src/support/**/*.ts'
         ],
         formatOptions: {
