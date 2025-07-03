@@ -10,11 +10,8 @@ Feature: Favorite
         And I click favorite menu
         Then should product "1005011" 
         And should product "3025031"
-    
-    Scenario: Customer can unFavorite product in favirite menu
-        And I click favorite menu
+         And I click favorite menu
         Then should product "1005011" 
         And should product "3025031"
         When I click unfavorite on product "1005011" 
-        When I click unfavorite on product "3025031" 
-    
+        And I click unfavorite on product "3025031" 
