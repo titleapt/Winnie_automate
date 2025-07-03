@@ -1,11 +1,16 @@
 import { Browser, Page, chromium } from 'playwright'
-import { IWorldOptions, setDefaultTimeout, setWorldConstructor, World } from '@cucumber/cucumber'
+import { IWorldOptions, setWorldConstructor, World } from '@cucumber/cucumber'
 import { AuthHelper } from './auth'
 
 export class CustomWorld extends World {
     browser!: Browser
     page!: Page
     auth!: AuthHelper
+    shouldSkip = false;
+
+    skip = () => {
+        this.shouldSkip = true;
+    }
 
     constructor(options: IWorldOptions) {
         super(options)
