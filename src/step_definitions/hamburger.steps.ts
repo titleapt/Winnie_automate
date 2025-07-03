@@ -23,12 +23,19 @@ When('I click privacy policy menu', async function (this: CustomWorld) {
 Then('I should see the terms and condition page', async function (this: CustomWorld) {
     const termsAndConditionsTitleEn = this.page.getByTestId('termsAndConsTitleEn')
     const termsAndConditionsTitleTh = this.page.getByTestId('termsAndConsTitleTh')
-    await expect(termsAndConditionsTitleTh || termsAndConditionsTitleEn).toBeVisible()
+
+    const termsAndConditionsThVisible = await termsAndConditionsTitleTh.isVisible()
+    const termsAndConditionsEnVisible = await termsAndConditionsTitleEn.isVisible()
+
+    expect(termsAndConditionsThVisible || termsAndConditionsEnVisible).toBeTruthy()
 })
 
 Then('I should see the privacy policy page', async function (this: CustomWorld) {
     const privacyPolicyTitleEn = this.page.getByTestId('privacyPolicyTitleEn')
     const privacyPolicyTitleTh = this.page.getByTestId('privacyPolicyTitleTh')
-    await expect(privacyPolicyTitleEn || privacyPolicyTitleTh).toBeVisible()
+
+    const isPrivacyPolicyEnVisible = await privacyPolicyTitleEn.isVisible()
+    const isPrivacyPolicyThVisible = await privacyPolicyTitleTh.isVisible()
+
+    expect(isPrivacyPolicyEnVisible || isPrivacyPolicyThVisible).toBeTruthy()
 })
-    
