@@ -23,10 +23,9 @@ Given('I clear cart in cart page as a wholesaler', async function (this: CustomW
         if (removeAllVisible) {
             console.log('🛒 พบสินค้าที่ต้องลบในตะกร้า');
             await this.page.getByText('ลบสินค้าทั้งหมด').click();
-            
-            await this.page.waitForTimeout(2000); // รอให้แน่ใจว่าตะกร้าว่าง
             await this.page.getByRole('button', { name: 'ยืนยัน', exact: true }).click();
-            await this.page.getByRole('img', { name: 'Winnie Logo' }).click();
+            await this.page.waitForTimeout(2000); 
+
         } else {
             console.log('🧺 ตะกร้าว่างอยู่แล้ว ไม่ต้องลบ')
         }
@@ -46,6 +45,7 @@ When('I click the product as a wholesaler', async function (this: CustomWorld) {
 
 Then('I should see modal credit is over in cart page as a wholesaler', async function (this: CustomWorld) {
     console.log('✅ รอให้แน่ใจว่ามีการแสดง modal เกินเครดิตในตะกร้า');
+    await this.page.getByTestId('confirm-button-จำนวนสินค้า').click();
     await this.page.getByTestId('cartBadgeText').click();
     await this.page.waitForTimeout(2000);
     console.log('✅ รอให้แน่ใจว่ามีการแสดงสินค้าในตะกร้า');
@@ -55,4 +55,14 @@ Then('I should see modal credit is over in cart page as a wholesaler', async fun
     await this.page.getByTestId('cartConfirmOrderButton').click();
     console.log('✅ ต้องแสดวง modal เกินเครดิต');
     await expect(this.page.getByText('เกินวงเงินเครดิต')).toBeVisible();
+    await this.page.getByTestId('dualActionModalLeftButton').click();
+
+});
+
+Then('I delete product in cart as a wholesaler', async function (this: CustomWorld) {
+    await this.page.getByTestId('cartRemoveAllProductFromCartButton').click();
+    await this.page.waitForTimeout(2000); 
+    await this.page.getByRole('button', { name: 'ยืนยัน', exact: true }).click();
+    await this.page.getByRole('img', { name: 'Winnie Logo' }).click();
+    console.log('✅ completed delete product in cart');
 });

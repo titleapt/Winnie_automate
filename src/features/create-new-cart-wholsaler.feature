@@ -7,4 +7,4 @@ Feature: Create New Cart Wholesaler
         Given I clear cart in cart page as a wholesaler
         When I click the product as a wholesaler
         Then I should see modal credit is over in cart page as a wholesaler
-        # Then I delete product in cart
+        Then I delete product in cart as a wholesaler
