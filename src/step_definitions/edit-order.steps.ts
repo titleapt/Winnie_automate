@@ -43,3 +43,11 @@ When("I click confirm remove all product from cart", async function (this:Custom
     await expect(this.page.getByTestId('dualActionModalRightButton')).toBeVisible()
     await this.page.getByTestId('dualActionModalRightButton').click()
 })
+
+Then("I should see editing label", async function (this:CustomWorld) {
+    await expect(this.page.getByTestId('EditingOrderLabel')).toBeVisible()
+})
+
+Then("I should see cancel editing button", async function (this:CustomWorld) {
+    await expect(this.page.getByTestId('CancelEditingOrderButton')).toBeVisible()
+})
