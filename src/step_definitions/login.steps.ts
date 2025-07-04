@@ -1,4 +1,4 @@
-import { Given,setDefaultTimeout,Then, When } from '@cucumber/cucumber'
+import { Given,Then, When } from '@cucumber/cucumber'
 import { CustomWorld } from '../support/world'
 import { expect } from '@playwright/test'
 import { config } from '../config'

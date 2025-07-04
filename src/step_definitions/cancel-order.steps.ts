@@ -13,6 +13,7 @@ When("I see orders page", async function (this: CustomWorld) {
 
 When("I click cancel button in first order", async function (this: CustomWorld) {
   const cancelButtons = this.page.locator('[data-testid^="cancelOrderButton"]');
+  await cancelButtons.first().waitFor({ state: 'visible' });
   const count = await cancelButtons.count();
 
   if (count === 0) {
