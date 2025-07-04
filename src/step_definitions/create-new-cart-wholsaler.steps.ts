@@ -1,0 +1,58 @@
+import { Given,When,Then } from '@cucumber/cucumber'
+import { CustomWorld } from '../support/world'
+import { expect } from '@playwright/test'
+
+Given('I clear cart in cart page as a wholesaler', async function (this: CustomWorld) {
+
+        const cartBadge = this.page.getByTestId('cartBadgeText');
+        const cartMenu = this.page.getByTestId('cartMenu');
+
+        if (await cartBadge.isVisible({ timeout: 1000 })) {
+            console.log('🛒 มีสินค้าในตะกร้า → คลิก cartBadgeText');
+            await cartBadge.click();
+        } else if (await cartMenu.isVisible({ timeout: 1000 })) {
+            console.log('🧺 ตะกร้าว่าง → คลิก cartMenu');
+        await cartMenu.click();
+        } else {
+            throw new Error('❌ ไม่พบปุ่มตะกร้าใด ๆ บนหน้า');
+        }
+    
+        const removeAllVisible = await this.page
+            .locator('[data-testid="cartRemoveAllProductFromCartButton"]')
+            .isVisible({ timeout: 3000 });
+        if (removeAllVisible) {
+            console.log('🛒 พบสินค้าที่ต้องลบในตะกร้า');
+            await this.page.getByText('ลบสินค้าทั้งหมด').click();
+            
+            await this.page.waitForTimeout(2000); // รอให้แน่ใจว่าตะกร้าว่าง
+            await this.page.getByRole('button', { name: 'ยืนยัน', exact: true }).click();
+            await this.page.getByRole('img', { name: 'Winnie Logo' }).click();
+        } else {
+            console.log('🧺 ตะกร้าว่างอยู่แล้ว ไม่ต้องลบ')
+        }
+        await this.page.getByRole('img', { name: 'Winnie Logo' }).click();
+        console.log('✅ เคลียร์ตะกร้าเสร็จ')
+    
+});
+
+When('I click the product as a wholesaler', async function (this: CustomWorld) {
+    console.log('i will choose the product');
+    await this.page.waitForSelector('[data-testid="productsMenu"]');
+    await this.page.getByTestId('categoriesMenu-PET 450 ml').click();
+    await this.page.getByTestId('input-quatity-product-3025031').fill('300');
+    await this.page.getByTestId('product-card-3025031').getByTestId('add-to-cart-button').click();
+    console.log('✅ กดเพิ่มสินค้าลงในตะกร้า');
+});
+
+Then('I should see modal credit is over in cart page as a wholesaler', async function (this: CustomWorld) {
+    console.log('✅ รอให้แน่ใจว่ามีการแสดง modal เกินเครดิตในตะกร้า');
+    await this.page.getByTestId('cartBadgeText').click();
+    await this.page.waitForTimeout(2000);
+    console.log('✅ รอให้แน่ใจว่ามีการแสดงสินค้าในตะกร้า');
+    await expect(this.page.getByTestId('cartItem-0')).toBeVisible({ timeout: 2000 });
+    console.log('✅ รอให้แน่ใจว่ามีการแสดงปุ่ม submit');
+    await expect(this.page.getByTestId('cartConfirmOrderButton')).toBeVisible({ timeout: 2000 });
+    await this.page.getByTestId('cartConfirmOrderButton').click();
+    console.log('✅ ต้องแสดวง modal เกินเครดิต');
+    await expect(this.page.getByText('เกินวงเงินเครดิต')).toBeVisible();
+});
