@@ -4,8 +4,9 @@ Feature: Reorder
         Given I am logged in as a retailer
 
     Scenario: Reorder
-        Given I click orders menu
-        When I see orders page
+        Given I clear cart in cart page 
+        When I click orders menu
+        And I see orders page
         And I click reorder button in first order
         And I click confirm delivery date button
         And I click go to cart button
@@ -15,8 +16,9 @@ Feature: Reorder
         And I click confirm remove all product from cart flow reorder
 
     Scenario: Reorder replace item
-        Given I click orders menu
-        When I see orders page
+        Given I clear cart in cart page
+        When I click orders menu
+        And I see orders page
         And I click reorder button in first order
         And I click confirm delivery date button
         And I click go to cart button
@@ -33,8 +35,9 @@ Feature: Reorder
         And I click confirm remove all product from cart flow reorder
 
     Scenario: Reorder keep & add
-        Given I click orders menu
-        When I see orders page
+        Given I clear cart in cart page
+        When I click orders menu
+        And I see orders page
         And I click reorder button in first order
         And I click confirm delivery date button
         And I click go to cart button

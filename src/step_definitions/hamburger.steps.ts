@@ -21,6 +21,7 @@ When('I click privacy policy menu', async function (this: CustomWorld) {
 })
 
 Then('I should see the terms and condition page', async function (this: CustomWorld) {
+    await this.page.waitForTimeout(10000)
     const termsAndConditionsTitleEn = this.page.getByTestId('termsAndConsTitleEn')
     const termsAndConditionsTitleTh = this.page.getByTestId('termsAndConsTitleTh')
 
@@ -31,6 +32,7 @@ Then('I should see the terms and condition page', async function (this: CustomWo
 })
 
 Then('I should see the privacy policy page', async function (this: CustomWorld) {
+    await this.page.waitForTimeout(10000)
     const privacyPolicyTitleEn = this.page.getByTestId('privacyPolicyTitleEn')
     const privacyPolicyTitleTh = this.page.getByTestId('privacyPolicyTitleTh')
 
