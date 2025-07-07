@@ -31,7 +31,6 @@ Given('I clear cart in cart page as a wholesaler', async function (this: CustomW
         }
         await this.page.getByTestId('winnie-logo-type2').click();
         console.log('✅ เคลียร์ตะกร้าเสร็จ')
-    
 });
 
 When('I click the product as a wholesaler', async function (this: CustomWorld) {

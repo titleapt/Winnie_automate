@@ -4,7 +4,7 @@ import { expect } from '@playwright/test'
 
 Given('I clear cart in cart page', async function (this: CustomWorld) {
 
-        const cartBadge = this.page.getByTestId('cartBadgeText');
+       const cartBadge = this.page.getByTestId('cartBadgeText');
         const cartMenu = this.page.getByTestId('cartMenu');
 
         if (await cartBadge.isVisible()) {
@@ -22,20 +22,19 @@ Given('I clear cart in cart page', async function (this: CustomWorld) {
             .isVisible();
         if (removeAllVisible) {
             console.log('🛒 พบสินค้าที่ต้องลบในตะกร้า');
-            await this.page.getByText('ลบสินค้าทั้งหมด').click();            
-            await this.page.getByRole('button', { name: 'ยืนยัน', exact: true }).click();
-            await this.page.getByRole('img', { name: 'Winnie Logo' }).click();
+            await this.page.getByText('ลบสินค้าทั้งหมด').click();
+            await this.page.getByTestId('confirm-clear-cart-button').click();
+
         } else {
             console.log('🧺 ตะกร้าว่างอยู่แล้ว ไม่ต้องลบ')
         }
-        await this.page.getByRole('img', { name: 'Winnie Logo' }).click();
+        await this.page.getByTestId('winnie-logo-type2').click();
         console.log('✅ เคลียร์ตะกร้าเสร็จ')
-    
 });
 
 When('I click the product', async function (this: CustomWorld) {
     console.log('i will choose the product');
-    await this.page.waitForSelector('[data-testid="productsMenu"]');
+    // await this.page.waitForSelector('[data-testid="productsMenu"]');
     await this.page.getByTestId('productsMenu').click();
     await this.page.getByTestId('input-quatity-product-1002041').fill('250');
     await this.page.getByTestId('product-card-1002041').getByTestId('add-to-cart-button').click();
@@ -44,7 +43,8 @@ When('I click the product', async function (this: CustomWorld) {
 
 Then('I input product maximun limit', async function (this: CustomWorld) {
     console.log('✅ รอให้แน่ใจว่ามีการแสดง modal จำนวนสินค้า');
-    await this.page.waitForSelector('[data-testid="modal-title-จำนวนสินค้า"]');
+    await this.page.waitForTimeout(1000)
+    await this.page.getByTestId('product-card-1002041').getByTestId('add-to-cart-button').click();
     await expect(this.page.getByTestId('modal-title-จำนวนสินค้า')).toHaveText('จำนวนสินค้า');
     await this.page.getByTestId('confirm-button-จำนวนสินค้า').click();
     await expect(this.page.getByTestId('cartBadgeText')).toHaveText('250');
