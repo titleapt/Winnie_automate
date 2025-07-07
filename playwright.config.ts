@@ -18,7 +18,7 @@ export default defineConfig({
         baseURL: config.baseUrl,
         trace: "retain-on-failure",
         ignoreHTTPSErrors: true,
-        headless: true, 
+        headless: false, 
         viewport: { width: 1280, height: 720 },
         screenshot: 'only-on-failure',
         video: 'retain-on-failure',

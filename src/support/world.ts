@@ -19,7 +19,7 @@ export class CustomWorld extends World {
     // Browser Management
     async launchBrowser() {
         this.browser = await chromium.launch({ 
-            headless: true,
+            headless: false,
             args: [
                 '--no-sandbox',
                 '--disable-setuid-sandbox',
