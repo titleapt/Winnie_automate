@@ -1,6 +1,7 @@
 import { Given,When,Then } from '@cucumber/cucumber'
 import { CustomWorld } from '../support/world'
 import { expect } from '@playwright/test'
+import { format } from 'date-fns';
 
 Given('I clear cart in cart page as a wholesaler', async function (this: CustomWorld) {
 
@@ -39,13 +40,13 @@ When('I click the product as a wholesaler', async function (this: CustomWorld) {
     await this.page.waitForSelector('[data-testid="productsMenu"]');
     await this.page.getByTestId('categoriesMenu-PET 450 ml').click();
     await this.page.getByTestId('input-quatity-product-3025031').fill('300');
+    await this.page.waitForTimeout(1000);
     await this.page.getByTestId('product-card-3025031').getByTestId('add-to-cart-button').click();
     console.log('✅ กดเพิ่มสินค้าลงในตะกร้า');
 });
 
 Then('I should see modal credit is over in cart page as a wholesaler', async function (this: CustomWorld) {
     console.log('✅ รอให้แน่ใจว่ามีการแสดง modal เกินเครดิตในตะกร้า');
-    await this.page.getByTestId('confirm-button-จำนวนสินค้า').click();
     await this.page.getByTestId('cartBadgeText').click();
     await this.page.waitForTimeout(2000);
     console.log('✅ รอให้แน่ใจว่ามีการแสดงสินค้าในตะกร้า');
@@ -60,6 +61,7 @@ Then('I should see modal credit is over in cart page as a wholesaler', async fun
 });
 
 Then('I should chnage delivery date in cart page as a wholesaler', async function (this: CustomWorld) {
+    const dayAfterTomorrow = format(new Date(Date.now() + 2 * 86400000), 'yyyy-MM-dd')
     await this.page.getByTestId('cartBadgeText').click();
     await this.page.waitForTimeout(1000);
     console.log('✅ รอให้แน่ใจว่ามีการแสดงสินค้าในตะกร้า');
@@ -67,7 +69,8 @@ Then('I should chnage delivery date in cart page as a wholesaler', async functio
     await this.page.waitForTimeout(1000);
     await this.page.getByTestId('selectionShippingAddressContainer-506716696').click();
     await this.page.getByTestId('ConfirmShipToButton').click();
-    await this.page.getByTestId('selectReceivingDateReceivingDateTextOfEdit2025-07-09').click();
+    await this.page.waitForTimeout(1000);
+    await this.page.getByTestId(`selectReceivingDateReceivingDateTextOfEdit-${dayAfterTomorrow}`).click();
     await this.page.getByTestId('ConfirmDeliveryDateButton').click();
     await this.page.waitForTimeout(1000);
     await this.page.getByTestId('confirm-button-เลือกวันที่').click();
