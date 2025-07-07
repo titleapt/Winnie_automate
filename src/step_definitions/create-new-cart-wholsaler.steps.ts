@@ -23,13 +23,13 @@ Given('I clear cart in cart page as a wholesaler', async function (this: CustomW
         if (removeAllVisible) {
             console.log('🛒 พบสินค้าที่ต้องลบในตะกร้า');
             await this.page.getByText('ลบสินค้าทั้งหมด').click();
-            await this.page.getByRole('button', { name: 'ยืนยัน', exact: true }).click();
+            await this.page.getByTestId('confirm-clear-cart-button').click();
             await this.page.waitForTimeout(2000); 
 
         } else {
             console.log('🧺 ตะกร้าว่างอยู่แล้ว ไม่ต้องลบ')
         }
-        await this.page.getByRole('img', { name: 'Winnie Logo' }).click();
+        await this.page.getByTestId('winnie-logo-type2').click();
         console.log('✅ เคลียร์ตะกร้าเสร็จ')
     
 });
@@ -59,9 +59,24 @@ Then('I should see modal credit is over in cart page as a wholesaler', async fun
 
 });
 
+Then('I should chnage delivery date in cart page as a wholesaler', async function (this: CustomWorld) {
+    await this.page.getByTestId('cartBadgeText').click();
+    await this.page.waitForTimeout(1000);
+    console.log('✅ รอให้แน่ใจว่ามีการแสดงสินค้าในตะกร้า');
+    await this.page.getByTestId('cartEditDeliveryInformationButton').click();
+    await this.page.waitForTimeout(1000);
+    await this.page.getByTestId('selectionShippingAddressContainer-506716696').click();
+    await this.page.getByTestId('ConfirmShipToButton').click();
+    await this.page.getByTestId('selectReceivingDateReceivingDateTextOfEdit2025-07-09').click();
+    await this.page.getByTestId('ConfirmDeliveryDateButton').click();
+    await this.page.waitForTimeout(1000);
+    await this.page.getByTestId('confirm-button-เลือกวันที่').click();
+    await expect(this.page.getByTestId('cartReceivingDateText')).toBeVisible({ timeout: 2000 });
+});
+
 Then('I delete product in cart as a wholesaler', async function (this: CustomWorld) {
     await this.page.getByTestId('cartRemoveAllProductFromCartButton').click();
-    await this.page.waitForTimeout(2000); 
+    await this.page.waitForTimeout(1000); 
     await this.page.getByRole('button', { name: 'ยืนยัน', exact: true }).click();
     await this.page.getByRole('img', { name: 'Winnie Logo' }).click();
     console.log('✅ completed delete product in cart');
