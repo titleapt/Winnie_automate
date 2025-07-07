@@ -7,10 +7,10 @@ Given('I clear cart in cart page', async function (this: CustomWorld) {
         const cartBadge = this.page.getByTestId('cartBadgeText');
         const cartMenu = this.page.getByTestId('cartMenu');
 
-        if (await cartBadge.isVisible({ timeout: 1000 })) {
+        if (await cartBadge.isVisible()) {
             console.log('🛒 มีสินค้าในตะกร้า → คลิก cartBadgeText');
             await cartBadge.click();
-        } else if (await cartMenu.isVisible({ timeout: 1000 })) {
+        } else if (await cartMenu.isVisible()) {
             console.log('🧺 ตะกร้าว่าง → คลิก cartMenu');
         await cartMenu.click();
         } else {
@@ -19,12 +19,10 @@ Given('I clear cart in cart page', async function (this: CustomWorld) {
     
         const removeAllVisible = await this.page
             .locator('[data-testid="cartRemoveAllProductFromCartButton"]')
-            .isVisible({ timeout: 3000 });
+            .isVisible();
         if (removeAllVisible) {
             console.log('🛒 พบสินค้าที่ต้องลบในตะกร้า');
-            await this.page.getByText('ลบสินค้าทั้งหมด').click();
-            
-            await this.page.waitForTimeout(2000); // รอให้แน่ใจว่าตะกร้าว่าง
+            await this.page.getByText('ลบสินค้าทั้งหมด').click();            
             await this.page.getByRole('button', { name: 'ยืนยัน', exact: true }).click();
             await this.page.getByRole('img', { name: 'Winnie Logo' }).click();
         } else {
@@ -46,7 +44,7 @@ When('I click the product', async function (this: CustomWorld) {
 
 Then('I input product maximun limit', async function (this: CustomWorld) {
     console.log('✅ รอให้แน่ใจว่ามีการแสดง modal จำนวนสินค้า');
-    await this.page.waitForSelector('[data-testid="modal-title-จำนวนสินค้า"]', {timeout: 10000});
+    await this.page.waitForSelector('[data-testid="modal-title-จำนวนสินค้า"]');
     await expect(this.page.getByTestId('modal-title-จำนวนสินค้า')).toHaveText('จำนวนสินค้า');
     await this.page.getByTestId('confirm-button-จำนวนสินค้า').click();
     await expect(this.page.getByTestId('cartBadgeText')).toHaveText('250');
@@ -57,16 +55,14 @@ Then('I input product maximun limit', async function (this: CustomWorld) {
 
 Then('I should see list product and confirm order button', async function (this: CustomWorld) {
     await this.page.getByTestId('cartBadgeText').click();
-    await this.page.waitForTimeout(2000);
     console.log('✅ รอให้แน่ใจว่ามีการแสดงสินค้าในตะกร้า');
-    await expect(this.page.getByTestId('cartItem-0')).toBeVisible({ timeout: 2000 });
+    await expect(this.page.getByTestId('cartItem-0')).toBeVisible();
     console.log('✅ รอให้แน่ใจว่ามีการแสดงปุ่ม submit');
-    await expect(this.page.getByTestId('cartConfirmOrderButton')).toBeVisible({ timeout: 2000 });
+    await expect(this.page.getByTestId('cartConfirmOrderButton')).toBeVisible();
 });
 
 Then('I delete product in cart', async function (this: CustomWorld) {
     await this.page.getByTestId('cartRemoveAllProductFromCartButton').click();
-    await this.page.waitForTimeout(2000); 
     await this.page.getByRole('button', { name: 'ยืนยัน', exact: true }).click();
     await this.page.getByRole('img', { name: 'Winnie Logo' }).click();
     console.log('✅ completed delete product in cart');
