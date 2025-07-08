@@ -48,7 +48,7 @@ jobs:
         }
         run_with_retry "npm run test:feature -- src/features/create-new-cart-wholsaler.feature"
     
-    create_new_cart_for_retailer:
+  create_new_cart_for_retailer:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
@@ -68,7 +68,7 @@ jobs:
         }
         run_with_retry "npm run test:feature -- src/features/create-new-cart.feature"
 
-    edit_order:
+  edit_order:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
@@ -88,7 +88,7 @@ jobs:
         }
         run_with_retry "npm run test:feature -- src/features/edit-order.feature"
 
-    favorite:
+  favorite:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
@@ -108,7 +108,7 @@ jobs:
         }
         run_with_retry "npm run test:feature -- src/features/favorite.feature"
 
-    reorder:
+  reorder:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
@@ -128,7 +128,7 @@ jobs:
         }
           run_with_retry "npm run test:feature -- src/features/reorder.feature"
 
-    search-product:
+  search-product:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
@@ -146,9 +146,9 @@ jobs:
           echo "Running: $1"
           $1 || (echo "Retrying: $1" && $1)
         }     
-           run_with_retry "npm run test:feature -- src/features/search-product.feature"
+          run_with_retry "npm run test:feature -- src/features/search-product.feature"
 
-    view_consent_at_hamburger_menu:
+  view_consent_at_hamburger_menu:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:

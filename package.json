@@ -5,7 +5,7 @@
   "scripts": {
     "test": "cucumber-js src/features/**/*.feature",
     "test:debug": "PWDEBUG=1 cucumber-js src/features/**/*.feature",
-    "test:feature": "cucumber-js --require-module ts-node/register",
+    "test:feature": "cucumber-js src/features/$npm_config_feature.feature",
     "test:feature:debug": "PWDEBUG=1 cucumber-js src/features/$npm_config_feature.feature"
   },
   "keywords": [],
