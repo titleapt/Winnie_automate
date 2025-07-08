@@ -21,6 +21,7 @@ async function clickFavoriteButton(this: CustomWorld, productCode: string, expec
     const src = await img.getAttribute('src');
     expect(src).toBe(expectedSrc);
     await this.page.getByTestId(`favorite-button-${productCode}`).click();
+    await this.page.waitForTimeout(1000);
 }
 
 When('I click favorite on product {string}', async function (this: CustomWorld, productCode: string) {
@@ -32,6 +33,7 @@ When('I click unfavorite on product {string}', async function (this: CustomWorld
 })
 
 When('I click favorite menu', async function (this: CustomWorld) {
+    await this.page.waitForTimeout(1000);
     await this.page.getByTestId('favoriteMenu').click()       
 })
 
