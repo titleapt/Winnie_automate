@@ -38,6 +38,8 @@ When('I click the product', async function (this: CustomWorld) {
     await this.page.getByTestId('productsMenu').click();
     await this.page.getByTestId('input-quatity-product-1002041').fill('250');
     await this.page.getByTestId('product-card-1002041').getByTestId('add-to-cart-button').click();
+    await expect(this.page.getByTestId('productInCartBanner')).toHaveText('สินค้าในรถเข็น')
+    await expect(this.page.getByTestId('cartBadgeText')).toHaveText('250');
     console.log('✅ กดเพิ่มสินค้าลงในตะกร้า');
 });
 

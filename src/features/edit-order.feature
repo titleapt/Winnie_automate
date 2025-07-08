@@ -5,8 +5,9 @@ Feature: Edit Order
         Given I am logged in as a retailer
 
     Scenario: change delivery date and shipping address
-        Given I click orders menu
-        When I see orders page
+        Given I clear cart in cart page 
+        When I click orders menu
+        And I see orders page
         And I click edit button in first order
         And I click confirm delivery date button
         And I click go to cart button
