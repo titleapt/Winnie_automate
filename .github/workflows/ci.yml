@@ -27,11 +27,11 @@ jobs:
           $1 || (echo "Retrying: $1" && $1)
         }
 
-        run_with_retry "npm run test:feature -- --feature=cancel-order"
-        run_with_retry "npm run test:feature -- --feature=create-new-cart-wholsaler"
-        run_with_retry "npm run test:feature -- --feature=create-new-cart"
-        run_with_retry "npm run test:feature -- --feature=edit-order"
-        run_with_retry "npm run test:feature -- --feature=favorite"
-        run_with_retry "npm run test:feature -- --feature=reorder"
-        run_with_retry "npm run test:feature -- --feature=search-product"
-        run_with_retry "npm run test:feature -- --feature=view-consent-at-hamburger-menu"
+        run_with_retry "npm run test:feature -- src/features/cancel-order.feature"
+        run_with_retry "npm run test:feature -- src/features/create-new-cart-wholsaler.feature"
+        run_with_retry "npm run test:feature -- src/features/create-new-cart.feature"
+        run_with_retry "npm run test:feature -- src/features/edit-order.feature"
+        run_with_retry "npm run test:feature -- src/features/favorite.feature"
+        run_with_retry "npm run test:feature -- src/features/reorder.feature"
+        run_with_retry "npm run test:feature -- src/features/search-product.feature"
+        run_with_retry "npm run test:feature -- src/features/view-consent-at-hamburger-menu.feature"
