@@ -8,7 +8,7 @@ on:
   # pull_request:
   #   branches: [ main ]
 jobs:
-  winnie_automate_tests:
+  cancel_order:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
@@ -26,12 +26,146 @@ jobs:
           echo "Running: $1"
           $1 || (echo "Retrying: $1" && $1)
         }
-
         run_with_retry "npm run test:feature -- src/features/cancel-order.feature"
+
+  create_new_cart_for_wholesaler:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+    - name: Run all feature tests with retry if fail
+      run: |
+        run_with_retry() {
+          echo "Running: $1"
+          $1 || (echo "Retrying: $1" && $1)
+        }
         run_with_retry "npm run test:feature -- src/features/create-new-cart-wholsaler.feature"
+    
+    create_new_cart_for_retailer:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+    - name: Run all feature tests with retry if fail
+      run: |
+        run_with_retry() {
+          echo "Running: $1"
+          $1 || (echo "Retrying: $1" && $1)
+        }
         run_with_retry "npm run test:feature -- src/features/create-new-cart.feature"
+
+    edit_order:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+    - name: Run all feature tests with retry if fail
+      run: |
+        run_with_retry() {
+          echo "Running: $1"
+          $1 || (echo "Retrying: $1" && $1)
+        }
         run_with_retry "npm run test:feature -- src/features/edit-order.feature"
+
+    favorite:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+    - name: Run all feature tests with retry if fail
+      run: |
+        run_with_retry() {
+          echo "Running: $1"
+          $1 || (echo "Retrying: $1" && $1)
+        }
         run_with_retry "npm run test:feature -- src/features/favorite.feature"
-        run_with_retry "npm run test:feature -- src/features/reorder.feature"
-        run_with_retry "npm run test:feature -- src/features/search-product.feature"
-        run_with_retry "npm run test:feature -- src/features/view-consent-at-hamburger-menu.feature"
+
+    reorder:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+    - name: Run all feature tests with retry if fail
+      run: |
+        run_with_retry() {
+          echo "Running: $1"
+          $1 || (echo "Retrying: $1" && $1)
+        }
+          run_with_retry "npm run test:feature -- src/features/reorder.feature"
+
+    search-product:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+    - name: Run all feature tests with retry if fail
+      run: |
+        run_with_retry() {
+          echo "Running: $1"
+          $1 || (echo "Retrying: $1" && $1)
+        }     
+           run_with_retry "npm run test:feature -- src/features/search-product.feature"
+
+    view_consent_at_hamburger_menu:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+    - name: Run all feature tests with retry if fail
+      run: |
+        run_with_retry() {
+          echo "Running: $1"
+          $1 || (echo "Retrying: $1" && $1)
+        }     
+          run_with_retry "npm run test:feature -- src/features/view_consent_at_hamburger_menu.feature"
+
+    
