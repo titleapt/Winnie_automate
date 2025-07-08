@@ -34,7 +34,7 @@ Given('I clear cart in cart page', async function (this: CustomWorld) {
 
 When('I click the product', async function (this: CustomWorld) {
     console.log('i will choose the product');
-    // await this.page.waitForSelector('[data-testid="productsMenu"]');
+    await this.page.waitForSelector('[data-testid="productsMenu"]');
     await this.page.getByTestId('productsMenu').click();
     await this.page.getByTestId('input-quatity-product-1002041').fill('250');
     await this.page.getByTestId('product-card-1002041').getByTestId('add-to-cart-button').click();
