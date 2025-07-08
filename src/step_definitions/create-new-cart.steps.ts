@@ -4,32 +4,23 @@ import { expect } from '@playwright/test'
 
 Given('I clear cart in cart page', async function (this: CustomWorld) {
 
-       const cartBadge = this.page.getByTestId('cartBadgeText');
+        const cartBadge = this.page.getByTestId('cartBadgeText');
         const cartMenu = this.page.getByTestId('cartMenu');
-
-        if (await cartBadge.isVisible()) {
-            console.log('🛒 มีสินค้าในตะกร้า → คลิก cartBadgeText');
-            await cartBadge.click();
-        } else if (await cartMenu.isVisible()) {
-            console.log('🧺 ตะกร้าว่าง → คลิก cartMenu');
-        await cartMenu.click();
-        } else {
-            throw new Error('❌ ไม่พบปุ่มตะกร้าใด ๆ บนหน้า');
-        }
-    
         const removeAllVisible = await this.page
             .locator('[data-testid="cartRemoveAllProductFromCartButton"]')
             .isVisible();
-        if (removeAllVisible) {
-            console.log('🛒 พบสินค้าที่ต้องลบในตะกร้า');
+        if (await cartMenu.isVisible()) {
+            console.log('🧺 ตะกร้าว่าง → คลิก cartMenu');            
+        } else if (await cartBadge.isVisible()) {
+            console.log('🛒 มีสินค้าในตะกร้า → คลิก cartBadgeText');
+            await cartBadge.click();
             await this.page.getByText('ลบสินค้าทั้งหมด').click();
             await this.page.getByTestId('confirm-clear-cart-button').click();
-
+            await this.page.getByTestId('winnie-logo-type2').click();
+            console.log('✅ เคลียร์ตะกร้าเสร็จ')
         } else {
-            console.log('🧺 ตะกร้าว่างอยู่แล้ว ไม่ต้องลบ')
+            throw new Error('❌ ไม่พบปุ่มตะกร้าใด ๆ บนหน้า');
         }
-        await this.page.getByTestId('winnie-logo-type2').click();
-        console.log('✅ เคลียร์ตะกร้าเสร็จ')
 });
 
 When('I click the product', async function (this: CustomWorld) {
