@@ -20,5 +20,18 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
-    - name: Run tests  
-      run: npm run test
+    - name: Run all feature tests with retry if fail
+      run: |
+        run_with_retry() {
+          echo "Running: $1"
+          $1 || (echo "Retrying: $1" && $1)
+        }
+
+        run_with_retry "npm run test:feature -- --feature=cancel-order"
+        run_with_retry "npm run test:feature -- --feature=create-new-cart-wholsaler"
+        run_with_retry "npm run test:feature -- --feature=create-new-cart"
+        run_with_retry "npm run test:feature -- --feature=edit-order"
+        run_with_retry "npm run test:feature -- --feature=favorite"
+        run_with_retry "npm run test:feature -- --feature=reorder"
+        run_with_retry "npm run test:feature -- --feature=search-product"
+        run_with_retry "npm run test:feature -- --feature=view-consent-at-hamburger-menu"

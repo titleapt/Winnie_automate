@@ -47,6 +47,7 @@ Then('I input product maximun limit', async function (this: CustomWorld) {
     await this.page.getByTestId('product-card-1002041').getByTestId('add-to-cart-button').click();
     await expect(this.page.getByTestId('modal-title-จำนวนสินค้า')).toHaveText('จำนวนสินค้า');
     await this.page.getByTestId('confirm-button-จำนวนสินค้า').click();
+    await this.page.waitForTimeout(1000);
     await expect(this.page.getByTestId('cartBadgeText')).toHaveText('250');
     await this.page.getByTestId('favoriteMenu').click();
     await this.page.getByTestId('product-card-1002041').getByTestId('add-to-cart-button').click();

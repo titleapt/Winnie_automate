@@ -25,6 +25,7 @@ When("I click confirm delivery date button", async function (this:CustomWorld) {
 
 When("I click go to cart button", async function (this:CustomWorld) {
     await expect(this.page.getByTestId('confirm-button-เพิ่มสินค้า')).toBeVisible()
+    await this.page.waitForTimeout(1000);
     await this.page.getByTestId('confirm-button-เพิ่มสินค้า').click()
 })
 

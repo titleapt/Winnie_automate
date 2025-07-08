@@ -14,6 +14,6 @@ module.exports = {
         ],
         requireModule: ['ts-node/register'],
         parallel: 1,
-        timeout: 30000,
+        timeout: 10000,
     }
 }
