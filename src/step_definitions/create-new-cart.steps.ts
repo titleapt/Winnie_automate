@@ -6,9 +6,7 @@ Given('I clear cart in cart page', async function (this: CustomWorld) {
 
         const cartBadge = this.page.getByTestId('cartBadgeText');
         const cartMenu = this.page.getByTestId('cartMenu');
-        const removeAllVisible = await this.page
-            .locator('[data-testid="cartRemoveAllProductFromCartButton"]')
-            .isVisible();
+        
         if (await cartMenu.isVisible()) {
             console.log('🧺 ตะกร้าว่าง → คลิก cartMenu');            
         } else if (await cartBadge.isVisible()) {

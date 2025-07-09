@@ -25,21 +25,30 @@ export class AuthHelper {
     }
     
     async selectTomorrowDeliveryDate() {
+        const tomorrow = format(new Date(Date.now() + 86400000), 'yyyy-MM-dd')
+        const testId = `selectReceivingDateReceivingDateText-${tomorrow}`
+        const confirmButton = this.page.getByTestId('confirm-button-ยืนยันการสั่งซื้อเพิ่มเติม')
         await this.page.waitForSelector('[data-testid="selectReceivingDateTitle"]', {
             timeout: 15000,
             state: 'visible'
         })
-        const tomorrow = format(new Date(Date.now() + 86400000), 'yyyy-MM-dd')
-        const testId = `selectReceivingDateReceivingDateText-${tomorrow}`
         await this.page.waitForSelector(`[data-testid="${testId}"]`, { 
             timeout: 15000,
             state: 'visible'
         })
         await this.page.getByTestId(testId).click()
-        await this.page.waitForSelector('[data-testid="productsMenu"]', { 
-            timeout: 15000,
-            state: 'visible'
-        })
+        await this.page.waitForTimeout(1000); 
+
+        if (await confirmButton.isVisible()) {
+            await confirmButton.click();
+        } else {
+        // ไม่เจอปุ่ม ยืนยัน → รอหน้าถัดไป
+            await this.page.waitForSelector('[data-testid="productsMenu"]', { 
+                timeout: 15000,
+                state: 'visible'
+            });
+        }
+        await this.page.waitForTimeout(1000); 
     }
 
     async selectShippingAddress() {
